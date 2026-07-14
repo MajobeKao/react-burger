@@ -9,35 +9,50 @@ function App() {
 
   return (
     <div className="App">
-      <h1>ACA Burger</h1>
+      <h1>🍔 ACA Burger</h1>
 
       <div>
-        <label>
-          <input
-            type="checkbox"
-            checked={showTomato}
-            onChange={() => setShowTomato(!showTomato)}
-          />
-          Tomato
-        </label>
+        <button
+          onClick={() => {
+            setShowTomato(!showTomato);
 
-        <label>
-          <input
-            type="checkbox"
-            checked={showMeat}
-            onChange={() => setShowMeat(!showMeat)}
-          />
-          Meat
-        </label>
+            if (showTomato) {
+              alert("Oops! I don't need tomato today! 🍅");
+            } else {
+              alert("Yay! Add some tomato! 🍅");
+            }
+          }}
+        >
+          Toggle Tomato
+        </button>
 
-        <label>
-          <input
-            type="checkbox"
-            checked={showLettuce}
-            onChange={() => setShowLettuce(!showLettuce)}
-          />
-          Lettuce
-        </label>
+        <button
+          onClick={() => {
+            setShowMeat(!showMeat);
+
+            if (showMeat) {
+              alert("I'm going vegetarian today! 🥗");
+            } else {
+              alert("Extra meat makes it better! 🥩");
+            }
+          }}
+        >
+          Toggle Meat
+        </button>
+
+        <button
+          onClick={() => {
+            setShowLettuce(!showLettuce);
+
+            if (showLettuce) {
+              alert("No lettuce for me! 🥬");
+            } else {
+              alert("Nice! Add lettuce! 🥬");
+            }
+          }}
+        >
+          Toggle Lettuce
+        </button>
       </div>
 
       <Burger
